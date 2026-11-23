@@ -1,4 +1,4 @@
-// Task 2: 
+<!-- // Task 2: 
 // Create a web page that does the following:
 
 // 1.Displays a form that asks for:
@@ -6,16 +6,53 @@
 // o Background color (e.g., white, black, #ffffff).
 // o The content of the text (e.g., "Hello, World!").
 // 2.When the user submits the form:
-// o The page should display the text below the form with the user's chosen text color, background color, and text content.
+// o The page should display the text below the form with the user's chosen text color, background color, and text content. -->
+
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Change Text Style</title>
 </head>
 <body>
-    
+
+    <form id="myForm">
+        <label>Text Color:</label>
+        <input type="text" id="textColor" placeholder="e.g. red">
+
+        <br><br>
+
+        <label>Background Color:</label>
+        <input type="text" id="bgColor" placeholder="e.g. yellow">
+
+        <br><br>
+
+        <label>Enter Text:</label>
+        <input type="text" id="content" placeholder="Enter your text">
+
+        <br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+        document.getElementById("myForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let textColor = document.getElementById("textColor").value;
+            let bgColor = document.getElementById("bgColor").value;
+            let content = document.getElementById("content").value;
+
+            let result = document.getElementById("result");
+
+            result.textContent = content;
+            result.style.color = textColor;
+            result.style.backgroundColor = bgColor;
+        });
+    </script>
+
 </body>
 </html>
